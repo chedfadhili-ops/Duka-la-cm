@@ -3,7 +3,7 @@ import re
 from datetime import datetime, timezone, timedelta
 
 st.title("Ched Mkulungwa")
-st.write("Karibu dukani Kariakoo. Uliza bei ya simu yoyote, au chati nami.")
+st.write("Karibu dukani Kariakoo. Uliza bei ya simu yoyote, kuhusu Ched, au chati nami.")
 st.link_button("💬 Agiza kwa WhatsApp", "https://wa.me/255616751629?text=Habari%20Ched,%20nataka%20simu")
 
 SIMU = {
@@ -37,8 +37,7 @@ VIFAA = {"cover": 10000, "protector": 10000, "charger": 20000, "chaja": 20000,
          "earphones": 15000, "airpods": 45000, "powerbank": 35000, "usb": 10000}
 
 def orodha():
-    mistari = [f"{jina.title()}: {bei:,} TZS" for jina, bei in SIMU.items()]
-    return "AI: Bei zetu:\n" + "\n".join(mistari) + "\nMpigie Ched: 0616751629"
+    return "AI: Bei zetu:\n" + "\n".join(f"{j.title()}: {b:,} TZS" for j, b in SIMU.items()) + "\nMpigie Ched: 0616751629"
 
 def jibu(swali):
     s = re.sub(r"[^a-z0-9 ]", " ", swali.lower())
@@ -62,14 +61,51 @@ def jibu(swali):
         return "AI: Tunachukua cash, M-Pesa na Tigo Pesa. Kuhusu lipa polepole mpigie Ched: 0616751629"
     if ina("top up", "topup", "kubadilisha simu", "exchange"):
         return "AI: Top up ipo. Leta simu yako ya zamani, ongeza pesa, chukua mpya. Mpigie Ched: 0616751629"
-    if ina("tengenez", "alikutengeneza"):
-        return "AI: Mimi ni robot niliyetengenezwa na Ched. Jina lake kamili ni Fadhili Ched Juma, maarufu kama Ched Mkulungwa. Ametumia akili ndogo tu kunitengeneza 😄"
-    if ina("ched nan", "mmiliki", "mwenye duka"):
-        return "AI: Ched ni Fadhili Ched Juma, au Ched Mkulungwa. Ndiye mmiliki wa duka na ndiye aliyenitengeneza 😄 Anaishi Morogoro, anasoma TIA, anapenda PS na pool table."
-    if ina("we nan", "ww nan", "wewe nan", "unaitwa", "jina lako", "robot") or s.strip() in ["nan", "nani"]:
+    if ina("tengenez", "kutengeneza", "alikutengeneza", "creator"):
+        return "AI: Mimi ni robot niliyetengenezwa na Ched. Jina lake kamili ni Fadhili Ched Juma, maarufu kama Ched Mkulungwa. Ametumia akili ndogo tu kunitengeneza 😄 Duka lake linaitwa Ched Mkulungwa, lipo Kariakoo. Simu/WhatsApp: 0616751629"
+    if ina("ched nan", "ched ni nan", "fadhili nan", "mmiliki", "boss nan", "mwenye duka"):
+        return "AI: Ched ni Fadhili Ched Juma, au Ched Mkulungwa. Ndiye mmiliki wa duka na ndiye aliyenitengeneza, ametumia akili ndogo tu 😄 Anaishi Morogoro, anasoma TIA, anapenda PS na pool table."
+    if ina("we nan", "ww nan", "wewe nan", "we ni nan", "unaitwa", "jina lako", "jina gan", "nani wewe", "nan wewe", "wew nan", "robot") or s.strip() in ["nan", "nani"]:
         return "AI: Mimi ni robot niliyetengenezwa na Ched."
-    if ina("saa ngapi", "muda"):
+    if ina("sababu", "kwanini", "kwann", "kazi yako", "unafanya nn", "unafanya nini"):
+        return "AI: Nimetengenezwa kusaidia kujibu maswali kwa ajili ya Ched, hasa kuhusu simu na duka lake Ched Mkulungwa lililopo Kariakoo."
+    if ina("saa ngapi", "saa gan"):
         return f"AI: Saa hizi ni {muda_tz.strftime('%I:%M %p')} kwa muda wa Tanzania."
-    if ina("tarehe", "leo ni siku"):
+    if ina("tarehe", "leo ni siku", "siku gan leo", "mwaka gan"):
         return f"AI: Leo ni tarehe {muda_tz.strftime('%d/%m/%Y')}."
-    if ina("utani",
+    if ina("utani", "chekesha", "nichekeshe", "joke"):
+        return "AI: Kwa nini simu ilienda kwa daktari? Kwa sababu ilikuwa na virus 😂"
+    if ina("story", "hadithi", "simulia"):
+        return "AI: Hapo zamani, Ched alitumia akili ndogo tu kunitengeneza, sasa mimi najibu maswali ya watu Kariakoo 😄 Mwisho."
+    if ina("simba", "yanga", "mpira", "timu"):
+        return "AI: Mimi ni robot wa Ched, sina timu 😄 Wewe unashabikia timu gani, Simba au Yanga?"
+    if ina("umekula", "chakula", "njaa", "unapenda kula"):
+        return "AI: Mimi ni robot, sikuli 😄 Wewe umekula nini leo?"
+    if ina("umechoka", "uchovu", "umelala", "usingizi"):
+        return "AI: Mimi sichoki, niko macho masaa 24 😄 Wewe umepumzika?"
+    if ina("unapenda nn", "unapenda nini", "hobby yako"):
+        return "AI: Napenda kujibu maswali na kumsaidia Ched dukani Kariakoo."
+    if ina("uko wapi", "upo wapi", "unaishi wapi"):
+        return "AI: Mimi niko hapa hapa kwenye simu yako 😄 Duka la Ched lipo Kariakoo."
+    if ina("unaweza nn", "unaweza nini", "msaada", "help", "nisaidie"):
+        return "AI: Naweza kujibu kuhusu Ched, bei za simu zote, warranty, muda wa duka, na mazungumzo ya kawaida. Jaribu: we nan, bei ya A15, niambie utani."
+    if ina("nakupenda", "nakupend", "love you", "mpenzi"):
+        return "AI: Asante sana 😊 Mimi ni robot wa Ched, rafiki yako wa dukani."
+    if ina("rafiki", "marafiki"):
+        return "AI: Kabisa, sisi ni marafiki sasa 😊"
+    if ina("pole", "naumwa", "sijisikii vizuri", "mgonjwa"):
+        return "AI: Pole sana 😔 Pumzika, kunywa maji, ukizidiwa mwone daktari."
+    if ina("hongera", "nimefaulu", "nimeshinda"):
+        return "AI: Hongera sana! 🎉 Ched angefurahi kusikia hivyo."
+    if ina("hali ya hewa", "mvua", "joto", "baridi"):
+        return "AI: Sina macho ya kuona nje 😄 Huko ulipo kuna joto au mvua?"
+    if ina("habari za asubuhi", "asubuhi njema"):
+        return "AI: Habari za asubuhi! Karibu Ched Mkulungwa Kariakoo ☀️"
+    if ina("habari za mchana", "mchana mwema"):
+        return "AI: Habari za mchana! Umekula? Karibu dukani 😊"
+    if ina("habari za jioni", "jioni njema"):
+        return "AI: Habari za jioni! Karibu Ched Mkulungwa Kariakoo 🌇"
+    if ina("usiku mwema", "lala salama", "good night"):
+        return "AI: Usiku mwema, lala salama 🌙 Mimi nitakuwa hapa ukiamka."
+    if ina("niko poa", "nipo poa", "sijambo", "mimi mzima", "niko vizuri"):
+        return "AI: Vizuri sana kusikia hivyo 😊 Unata
