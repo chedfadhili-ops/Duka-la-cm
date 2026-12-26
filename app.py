@@ -1,56 +1,67 @@
 import streamlit as st
 
-st.title("Duka la Simu Kariakoo")
-st.write("Karibu, uliza kuhusu simu zetu")
+st.title("Ched Mkulungwa")
+st.write("Karibu dukani Kariakoo. Uliza kuhusu simu, au kuhusu Ched.")
 
-swali = st.text_input("Andika swali lako hapa").lower()
+def jibu(swali):
+    swali = swali.lower()
+    if "habari" in swali:
+        return "AI: Habari nzuri! Karibu Ched Mkulungwa, Kariakoo."
+    elif "s20" in swali:
+        return "AI: Samsung S20: 450,000 TZS"
+    elif "iphone" in swali:
+        return "AI: iPhone 12: 850,000 TZS"
+    elif "wapi" in swali:
+        return "AI: Duka lipo Kariakoo, Dar es Salaam."
+    elif "pixel" in swali:
+        return "AI: Pixel 7 Pro: 1,100,000 TZS"
+    elif any(word in swali for word in ["umetengenezwa na nani", "imetengenezwa na nani", "nani amekutengeneza", "mmiliki", "boss wako"]):
+        return "AI: Nimetengenezwa na Fadhili Ched Juma, maarufu kama Ched Mkulungwa. Ametumia akili ndogo tu kunitengeneza 😄 Duka lake linaitwa Ched Mkulungwa, lipo Kariakoo. Simu/WhatsApp: 0616751629"
+    elif any(word in swali for word in ["kwa sababu gani", "kwanini umetengenezwa", "kazi yako"]):
+        return "AI: Nimetengenezwa kusaidia kujibu maswali kwa ajili ya Ched, hasa kuhusu simu na duka lake Ched Mkulungwa lililopo Kariakoo."
+    elif any(word in swali for word in ["mjinga", "fala", "mpumbavu", "takataka", "pumbavu"]):
+        return "AI: Asante 😊"
+    elif any(word in swali for word in ["anaishi", "unaishi", "morogoro"]):
+        return "AI: Ched anaishi Morogoro."
+    elif any(word in swali for word in ["o level", "olevel", "tushikamane"]):
+        return "AI: Ched alisoma O-Level Tushikamane."
+    elif any(word in swali for word in ["advance", "a level", "alevel", "mafiga"]):
+        return "AI: Ched alisoma Advance Mafiga."
+    elif any(word in swali for word in ["wewe ni nani", "wew ni nan", "jina lako"]):
+        return "AI: Mimi ni AI wa Ched. Nimetengenezwa na Fadhili Ched Juma, ametumia akili ndogo tu kunitengeneza 😄"
+    elif any(word in swali for word in ["2026", "anasoma", "chuo", "tia"]):
+        return "AI: Mwaka 2026 Ched anasoma TIA chuo."
+    elif "nambie" in swali:
+        return "AI: Nipe story 😄"
+    elif any(word in swali for word in ["anapenda", "napenda nini", "hobby", "pool", "ps"]):
+        return "AI: Ched anapenda kucheza PS na pool table."
+    elif any(word in swali for word in ["uko poa", "mzima", "unaendeleaje", "niaje"]):
+        return "AI: Niko poa kabisa, asante. Wewe je, nikusaidie nini kuhusu simu?"
+    elif "asante" in swali:
+        return "AI: Karibu sana! Ukipenda simu, mpigie Ched: 0616751629"
+    elif any(word in swali for word in ["kwaheri", "bye", "baadaye"]):
+        return "AI: Kwaheri, karibu tena Ched Mkulungwa Kariakoo!"
+    elif any(word in swali for word in ["namba ya ched", "whatsapp", "mawasiliano"]):
+        return "AI: Namba ya Ched ni 0616751629. Duka: Ched Mkulungwa, Kariakoo."
+    elif "ched" in swali:
+        return "AI: Ched ni Fadhili Ched Juma, au Ched Mkulungwa. Ndiye aliyenitengeneza, ametumia akili ndogo tu 😄 Anaishi Morogoro, anasoma TIA, anapenda PS na pool table."
+    else:
+        return "AI: Samahani, sijaelewa. Jaribu kuuliza: S20, iPhone, Pixel, duka wapi, au umetengenezwa na nani."
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+for msg in st.session_state.messages:
+    with st.chat_message(msg["role"]):
+        st.write(msg["content"])
+
+swali = st.chat_input("Andika swali lako hapa...")
 
 if swali:
-    if "mambo" in swali or "habari" in swali:
-        st.write("AI: Poa sana, karibu. Unatafuta simu gani?")
-    elif "s20" in swali:
-        st.write("AI: Samsung S20 ni 400,000, delivery bure")
-    elif "s10" in swali:
-        st.write("AI: Samsung S10 ni 380,000, delivery bure")
-    elif "pixel" in swali:
-        st.write("AI: Google Pixel 3a ni 350,000, delivery bure")
-    elif "wapi" in swali:
-        st.write("AI: Tuko Kariakoo, karibu sana")
-    elif "delivery" in swali:
-        st.write("AI: Delivery ni bure kabisa")
-    elif "pungufu" in swali or "kubwa" in swali:
-        st.write("AI: Naweza kukupunguzia kidogo, bei ya mwisho ni 340,000")
-    elif "nakubali" in swali:
-        st.write("AI: Safi, nitume jina, namba na mahali ulipo")
-    elif any(word in swali for word in ["umetengenezwa na nani", "imetengenezwa na nani", "nani amekutengeneza", "mmiliki", "boss wako"]):
-        st.write ("AI: Nimetengenezwa na Fadhili Ched Juma, maarufu kama Ched Mkulungwa. Ametumia akili ndogo tu kunitengeneza 😄 Duka lake linaitwa Chud Mkulungwa, lipo Kariakoo. Simu/WhatsApp: 0616751629")
-    elif any(word in swali for word in ["kwa sababu gani", "kwanini umetengenezwa", "kazi yako"]):
-        st.write("AI: Nimetengenezwa kusaidia kujibu maswali kwa ajili ya Ched, hasa kuhusu simu na duka lake Chud Mkulungwa lililopo Kariakoo.")
-    elif any(word in swali for word in ["mjinga", "fala", "mpumbavu", "takataka", "pumbavu"]):
-        st.write("AI: Asante 😊")
-    elif any(word in swali for word in ["anaishi", "unaishi", "morogoro"]):
-        st.write("AI: Ched anaishi Morogoro.")
-    elif any(word in swali for word in ["o level", "olevel", "tushikamane"]):
-        st.write("AI: Ched alisoma O-Level Tushikamane.")
-    elif any(word in swali for word in ["advance", "a level", "alevel", "mafiga"]):
-        st.write("AI: Ched alisoma Advance Mafiga.")
-    elif any(word in swali for word in ["wewe ni nani", "wew ni nan", "jina lako"]):
-        st.write("AI: Mimi ni AI wa Ched. Nimetengenezwa na Fadhili Ched Juma, ametumia akili ndogo tu kunitengeneza 😄")
-    elif any(word in swali for word in ["2026", "anasoma", "chuo", "tia"]):
-        st.write("AI: Mwaka 2026 Ched anasoma TIA chuo.")
-    elif "nambie" in swali:
-        st.write("AI: Nipe story 😄")
-    elif any(word in swali for word in ["anapenda", "napenda nini", "hobby", "pool", "ps"]):
-        st.write("AI: Ched anapenda kucheza PS na pool table.")
-    elif any(word in swali for word in ["uko poa", "mzima", "unaendeleaje", "niaje"]):
-        st.write("AI: Niko poa kabisa, asante. Wewe je, nikusaidie nini kuhusu simu?")
-    elif "asante" in swali:
-        st.write("AI: Karibu sana! Ukipenda simu, mpigie Ched: 0616751629")
-    elif any(word in swali for word in ["kwaheri", "bye", "baadaye"]):
-        st.write("AI: Kwaheri, karibu tena Chud Mkulungwa Kariakoo!")
-    elif any(word in swali for word in ["namba ya ched", "whatsapp", "mawasiliano", "0616751629"]):
-        st.write("AI: Namba ya Ched ni 0616751629. Duka: Chud Mkulungwa, Kariakoo.")
-    elif "ched" in swali:
-        st.write("AI: Ched ni Fadhili Ched Juma, au Ched Mkulungwa. Ndiye aliyenitengeneza, ametumia akili ndogo tu 😄 Anaishi Morogoro, anasoma TIA, anapenda PS na pool table.")
-    else:
-        st.write("AI: Samahani, sijaelewa. Uliza kuhusu S20, S10 au Pixel")
+    st.session_state.messages.append({"role": "user", "content": swali})
+    with st.chat_message("user"):
+        st.write(swali)
+    jibu_la_ai = jibu(swali)
+    st.session_state.messages.append({"role": "assistant", "content": jibu_la_ai})
+    with st.chat_message("assistant"):
+        st.write(jibu_la_ai)
