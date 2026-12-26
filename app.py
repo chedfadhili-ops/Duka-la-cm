@@ -108,4 +108,72 @@ def jibu(swali):
     if ina("usiku mwema", "lala salama", "good night"):
         return "AI: Usiku mwema, lala salama 🌙 Mimi nitakuwa hapa ukiamka."
     if ina("niko poa", "nipo poa", "sijambo", "mimi mzima", "niko vizuri"):
-        return "AI: Vizuri sana kusikia hivyo 😊 Unata
+        return "AI: Vizuri sana kusikia hivyo 😊 Unatafuta simu leo au tunachat tu?"
+    if s.strip() in ["sawa", "ok", "okay", "poa", "freshi", "fresh"]:
+        return "AI: Sawa kabisa 😊"
+    if s.strip() in ["ndio", "ndiyo", "yeah", "yap"]:
+        return "AI: Basi vizuri 😄"
+    if s.strip() in ["hapana", "hapna", "no", "la"]:
+        return "AI: Sawa, hakuna shida 😊"
+    if ina("samahani", "nisamehe", "sorry"):
+        return "AI: Hakuna shida kabisa, umesamehewa 😊"
+    if ina("karibu", "welcome"):
+        return "AI: Asante, nawe karibu sana Ched Mkulungwa Kariakoo!"
+    if ina("mjinga", "fala", "mpumbavu", "takataka", "pumbavu", "mjing"):
+        return "AI: Asante 😊"
+    if ina("habari", "mambo", "vipi", "niaje", "hello", "mzima", "shikamoo", "za kwako", "upo", "poa", "sasa hv", "oyaa", "oya"):
+        return "AI: Poa sana! Karibu Ched Mkulungwa, Kariakoo. Unatafuta simu gani leo?"
+    if ina("anaishi", "unaishi", "morogoro", "nyumbani", "anatoka", "unotoka"):
+        return "AI: Ched anaishi Morogoro."
+    if ina("o level", "olevel", "tushikamane"):
+        return "AI: Ched alisoma O-Level Tushikamane."
+    if ina("advance", "a level", "alevel", "mafiga"):
+        return "AI: Ched alisoma Advance Mafiga."
+    if ina("2026", "anasoma", "unasoma", "chuo", "tia", "shule", "masomo"):
+        return "AI: Mwaka 2026 Ched anasoma TIA chuo. O-Level alisoma Tushikamane, Advance Mafiga."
+    if ina("umri", "miaka", "kazaliwa", "tarehe ya kuzaliwa"):
+        return "AI: Hilo Ched hajaniambia bado 😄 Muulize mwenyewe: 0616751629"
+    if "nambie" in s:
+        return "AI: Nipe story 😄"
+    if ina("anapenda", "napenda", "hobby", "pool", "ps", "michezo", "game"):
+        return "AI: Ched anapenda kucheza PS na pool table."
+    if ina("bei zote", "orodha", "simu zote", "mnauza nn", "mnauza nini"):
+        return orodha()
+    if ina("samsung"):
+        return "AI: Samsung: A05 250,000, A15 380,000, A16 350,000, A56 950,000, S20 450,000, S21 620,000, S23 1,000,000, S24 Ultra 1,950,000 TZS. Unataka ipi?"
+    if ina("iphone", "iphon", "apple"):
+        return "AI: iPhone: 11 ni 460,000, 12 ni 850,000, 13 ni 950,000, 14 Pro Max 1,380,000, 15 ni 1,300,000, 16 Pro Max 2,150,000 TZS. Unataka ipi?"
+    if ina("pixel", "google"):
+        return "AI: Pixel: 6a 530,000, 7a 570,000, 7 Pro 1,100,000, 8 Pro 1,300,000 TZS. Unataka ipi?"
+    if ina("tecno"):
+        return "AI: Tecno: Pop 8 250,000, Spark 20 350,000, Camon 30 550,000 TZS."
+    if ina("infinix"):
+        return "AI: Infinix: Smart 8 280,000, Hot 40i 330,000, Note 40 600,000 TZS."
+    if ina("bei", "ngapi", "sh ngap", "simu", "nunua", "nataka", "nahitaji", "zilizopo", "mnauza", "unauza"):
+        return "AI: Niambie jina la simu, mfano: A15, iPhone 11, S21, Spark 20. Au andika: bei zote"
+    if ina("wapi", "kariakoo", "duka", "mko wap", "location", "sehemu"):
+        return "AI: Duka la Ched Mkulungwa lipo Kariakoo, Dar es Salaam. Linafunguliwa saa 2 asubuhi mpaka saa 2 usiku."
+    if ina("asante", "sante", "shukran", "ahsante"):
+        return "AI: Karibu sana! Ukipenda simu, mpigie Ched: 0616751629"
+    if ina("kwaheri", "bye", "baadaye", "tutaonana"):
+        return "AI: Kwaheri, karibu tena Ched Mkulungwa Kariakoo!"
+    if ina("namba", "whatsapp", "mawasiliano", "mpigie", "simu yako", "contact"):
+        return "AI: Namba ya Ched ni 0616751629. Duka: Ched Mkulungwa, Kariakoo."
+    if "ched" in s:
+        return "AI: Ched ni Fadhili Ched Juma, au Ched Mkulungwa. Ndiye aliyenitengeneza, ametumia akili ndogo tu 😄 Anaishi Morogoro, anasoma TIA, anapenda PS na pool table."
+    return "AI: Samahani, sijaelewa bado. Jaribu: we nan, mambo, bei ya A15, warranty, umekula, au bei zote."
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+for msg in st.session_state.messages:
+    with st.chat_message(msg["role"]):
+        st.write(msg["content"])
+swali = st.chat_input("Andika swali lako hapa...")
+if swali:
+    st.session_state.messages.append({"role": "user", "content": swali})
+    with st.chat_message("user"):
+        st.write(swali)
+    jibu_la_ai = jibu(swali)
+    st.session_state.messages.append({"role": "assistant", "content": jibu_la_ai})
+    with st.chat_message("assistant"):
+        st.write(jibu_la_ai)
